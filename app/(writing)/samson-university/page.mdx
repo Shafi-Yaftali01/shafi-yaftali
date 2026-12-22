@@ -1,0 +1,57 @@
+export const metadata = {
+  title: 'Building Samson University',
+  description: 'How I built a video learning platform for real estate agents, on web and mobile.'
+};
+
+# Building Samson University
+
+<Byline date="2026-12" />
+
+[Samson University](https://samsonuniversity.net) is a video learning platform for agents at Samson Properties. I led its development across the full stack, from the Next.js web app to a companion Expo mobile app.
+
+Here’s what we were solving, how it’s built, and what I learned along the way.
+
+## The problem
+
+Agent training content lived in too many places. We needed one home for it, where agents could find a course, pick up where they left off, and learn from their phone between showings.
+
+There were a few extra requirements:
+
+1. **Premium content.** Some videos are reserved for featured members, so access had to be gated.
+2. **Easy publishing.** Non-engineers needed to upload videos and manage the catalog themselves.
+3. **Web and mobile.** The same catalog and progress had to work everywhere.
+
+## The web app
+
+The web app is built with Next.js, React, TypeScript, and Tailwind CSS, and deployed on Vercel.
+
+- **Authentication** uses custom SSO plus one-time passcodes (OTP), so agents can sign in with the accounts they already have.
+- **The catalog and admin CMS** are backed by Supabase. Admins manage courses and videos without touching code.
+- **Uploads are resumable**, so large training videos survive flaky connections.
+- **Transcription** runs through Deepgram, which makes video content searchable and more accessible.
+
+## The mobile app
+
+The Expo app covers what agents need on the go: browsing the catalog, video playback, bookmarks, continue watching, and push notifications for new content.
+
+The hardest part was authentication. The web app uses cookie-based sessions, which don’t translate directly to a native app. I extended the auth system to issue secure JWT sessions for mobile, so both clients share the same users and permissions, including the premium video gates.
+
+## One repository, two release trains
+
+Web and mobile live in a single npm monorepo with shared packages for common code. CI/CD is split: the web app deploys through Vercel, and the mobile app builds and ships through EAS.
+
+This gives us one source of truth for business logic while letting each platform release on its own schedule.
+
+## How we ship
+
+Process mattered as much as code. I set up:
+
+- **A PRD-first workflow**, so every feature starts with a written spec everyone agrees on.
+- **QA and release runbooks**, so shipping is repeatable rather than heroic.
+- **Production pipelines** on EAS and Vercel.
+
+## Stack
+
+Next.js, React, React Native, Expo, TypeScript, Supabase, Tailwind CSS, Deepgram, and Vercel.
+
+Building Samson University taught me how much leverage comes from shared foundations: one auth system, one catalog, one repository, and clear processes around them.

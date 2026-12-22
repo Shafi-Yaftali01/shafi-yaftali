@@ -1,0 +1,44 @@
+export const metadata = {
+  title: 'Building real estate platforms with Next.js and Supabase',
+  description: 'Rendering, state, search, and MLS data on real estate listing platforms.'
+};
+
+# Building real estate platforms with Next.js and Supabase
+
+<Byline date="2026-12" />
+
+At Samson Properties, I design and build real estate platforms and listing ecosystems with React, Next.js, WordPress, PHP, and Supabase. Real estate sites have a few interesting constraints: lots of listings, data that changes constantly, and visitors who expect search to be instant.
+
+Here’s how I think about each layer.
+
+## Rendering listings
+
+Not every page needs the same rendering strategy.
+
+- **Server-side rendering (SSR)** for pages where freshness matters most, like search results and listing details that change often.
+- **Incremental static regeneration (ISR)** for pages that change less often. They’re served as static HTML and regenerated in the background, which keeps them fast and good for SEO.
+
+Picking the right strategy per page improves both rendering speed and engagement.
+
+## State on the client
+
+I split client state into two kinds:
+
+- **Server data**, like listings and saved searches, lives in React Query. It handles caching, background refetching, and loading states.
+- **UI state**, like filters and open panels, lives in Zustand. It’s small, simple, and doesn’t need a provider tree.
+
+Keeping these separate prevents a lot of bugs where UI state and server data drift apart.
+
+## Fast property search
+
+Search is the core of any real estate site. On the backend, I build services with PHP and Supabase, and spend real time on SQL: the right indexes and lean queries make the difference between a search that feels instant and one that doesn’t.
+
+## MLS data
+
+Listings come from the MLS. I build MLS-driven APIs that ingest and normalize this data, so the rest of the platform works with clean, consistent records.
+
+On the content side, custom WordPress CMS extensions let the marketing team manage pages and content without waiting on engineering.
+
+## Working with the business
+
+The technical work only matters if it solves the right problem. Working closely with cross-functional teams through Agile practices, we translate business needs into technical solutions and ship them on time.

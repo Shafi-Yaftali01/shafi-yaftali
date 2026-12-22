@@ -1,0 +1,54 @@
+export const metadata = {
+  title: 'Making React front-ends feel fast',
+  description: 'Memoization, code splitting, skeleton loading, and accessibility in practice.'
+};
+
+# Making React front-ends feel fast
+
+<Byline date="2026-12" />
+
+At MobileSentrix and Xpress Promotion, a big part of my job was making React front-ends faster and more usable. These are the techniques I reach for most.
+
+## 1. Memoize what’s expensive
+
+Re-rendering a large list on every keystroke adds up. `React.memo` skips re-rendering a component when its props haven’t changed, and `useMemo` caches expensive calculations.
+
+```tsx
+const ProductCard = memo(function ProductCard({ product }: { product: Product }) {
+  return <Card title={product.name} price={product.price} />;
+});
+
+function ProductGrid({ products, query }: { products: Product[]; query: string }) {
+  const visible = useMemo(
+    () => products.filter((product) => product.name.includes(query)),
+    [products, query]
+  );
+  return visible.map((product) => <ProductCard key={product.id} product={product} />);
+}
+```
+
+Measure first, though. Memoization has a cost, so I use it where profiling shows a real problem.
+
+## 2. Split the code
+
+Users shouldn’t download code for features they haven’t opened. Lazy-loading heavy components keeps the initial bundle small.
+
+```tsx
+const ReviewsPanel = lazy(() => import('./reviews-panel'));
+```
+
+## 3. Show a skeleton
+
+Perceived performance matters as much as actual performance. A skeleton that matches the final layout tells users something is happening and prevents the page from jumping around when content arrives.
+
+## 4. Build reusable components
+
+Reusable components and UI patterns aren’t just about consistency. When the same well-optimized component is used everywhere, every page benefits from improving it once.
+
+## 5. Make it accessible
+
+A fast site that some people can’t use isn’t done. I follow WCAG guidelines and run Lighthouse audits to catch both accessibility and performance problems before users do.
+
+## The result
+
+Together, these changes reduced page load times and made the sites feel noticeably snappier, while keeping the code easier to maintain.
