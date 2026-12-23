@@ -16,7 +16,8 @@ export const notes: Note[] = [
   { slug: 'education', title: 'Education' },
   { slug: 'certifications', title: 'Certifications' },
   { slug: 'teaching', title: 'Teaching and mentoring' },
-  { slug: 'outside-of-work', title: 'Outside of work' }
+  { slug: 'outside-of-work', title: 'Outside of work' },
+  { slug: 'gift-from-jordyn', title: 'A gift from Jordyn' }
 ];
 
 // Listed oldest to newest.
