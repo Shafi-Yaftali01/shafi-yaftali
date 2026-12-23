@@ -1,39 +1,43 @@
 import Link from 'next/link';
 import { Bio } from './bio';
+import { HomeVisual } from './home-visual';
 import { profiles } from './site';
 import { formatMonth, notes, posts } from './writing';
 
 export default function Home() {
   return (
-    <>
-      <h1 className="site-title">
-        <a href={profiles.linkedin} target="_blank" rel="noopener noreferrer">
-          @shafiyaftali
-        </a>
-      </h1>
-      <Bio short={<ShortBio />} long={<LongBio />} />
-      <section className="home-section" aria-labelledby="notes-heading">
-        <h2 id="notes-heading">Notes</h2>
-        <ul className="notes-list">
-          {notes.map(({ slug, title }) => (
-            <li key={slug}>
-              <Link href={`/${slug}`}>{title}</Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="home-section" aria-labelledby="blogs-heading">
-        <h2 id="blogs-heading">Blogs</h2>
-        <div className="blog-list">
-          {posts.map(({ slug, title, date }) => (
-            <Link key={slug} href={`/${slug}`} className="blog-row">
-              <span>{title}</span>
-              <time dateTime={date}>{formatMonth(date)}</time>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </>
+    <div className="home-layout">
+      <div className="home-copy">
+        <h1 className="site-title">
+          <a href={profiles.linkedin} target="_blank" rel="noopener noreferrer">
+            @shafiyaftali
+          </a>
+        </h1>
+        <Bio short={<ShortBio />} long={<LongBio />} />
+        <section className="home-section" aria-labelledby="notes-heading">
+          <h2 id="notes-heading">Notes</h2>
+          <ul className="notes-list">
+            {notes.map(({ slug, title }) => (
+              <li key={slug}>
+                <Link href={`/${slug}`}>{title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="home-section" aria-labelledby="blogs-heading">
+          <h2 id="blogs-heading">Blogs</h2>
+          <div className="blog-list">
+            {posts.map(({ slug, title, date }) => (
+              <Link key={slug} href={`/${slug}`} className="blog-row">
+                <span>{title}</span>
+                <time dateTime={date}>{formatMonth(date)}</time>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
+      <HomeVisual />
+    </div>
   );
 }
 
