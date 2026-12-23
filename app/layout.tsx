@@ -8,10 +8,22 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   alternates: { canonical: './' },
   title: {
-    default: 'Shafi Yaftali',
+    default: 'Shafi Yaftali | Full-stack software engineer and founder',
     template: '%s | Shafi Yaftali'
   },
-  description: 'Full-stack software engineer building fast, scalable web and mobile apps.'
+  description:
+    'Full-stack software engineer in the Washington, DC area and founder of Coko Agency. I build fast, scalable web and mobile apps with Next.js, React, and Supabase.',
+  authors: [{ name: 'Shafi Yaftali', url: siteUrl }],
+  creator: 'Shafi Yaftali',
+  openGraph: {
+    type: 'website',
+    siteName: 'Shafi Yaftali',
+    locale: 'en_US'
+  },
+  twitter: {
+    card: 'summary_large_image',
+    creator: '@ShafiYaftali01'
+  }
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

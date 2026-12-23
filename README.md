@@ -19,7 +19,7 @@ Open [localhost:3000](http://localhost:3000).
 - **Notes and blog posts:** each lives in `app/(writing)/<slug>/page.mdx` and is listed in `app/writing.ts`, which drives the homepage and the sitemap.
 - **Social links:** `app/site.ts`.
 
-To publish a post, create `app/(writing)/my-post/page.mdx` and add it to `posts` in `app/writing.ts`:
+To publish a post, add it to `posts` in `app/writing.ts` with its date, then create `app/(writing)/my-post/page.mdx`. Passing the slug to `<Byline>` shows the date and adds `BlogPosting` structured data:
 
 ```mdx
 export const metadata = {
@@ -29,7 +29,7 @@ export const metadata = {
 
 # My post
 
-<Byline date="2026-12" />
+<Byline slug="my-post" />
 
 Write Markdown and JSX here.
 ```
